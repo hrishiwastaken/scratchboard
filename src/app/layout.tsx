@@ -3,9 +3,7 @@ import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import WhatsAppButton from "../components/WhatsAppButton";
 import IntroOverlay from "../components/IntroOverlay";
-import MarketingAnalytics from "../components/MarketingAnalytics";
 import { SITE_URL } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
@@ -22,6 +20,7 @@ const dmsans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "The Brain Tea | Pune Therapy Clinic",
   description:
     "A compassionate, safe, and professional mental health practice in Pune, supporting individuals, couples, and families through evidence-based psychotherapy.",
@@ -86,12 +85,16 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-ivory text-charcoal min-h-screen flex flex-col justify-between">
-        <MarketingAnalytics />
+        <div role="note" style={{ background: "#1e3b3a", color: "white", padding: "10px 16px", textAlign: "center", fontSize: "14px", position: "relative", zIndex: 100 }}>
+          Visual preview only — sample data; nothing is saved or sent.{" "}
+          <a href="/admin" style={{ textDecoration: "underline", marginInline: 6 }}>Admin</a>
+          <a href="/reception" style={{ textDecoration: "underline", marginInline: 6 }}>Reception</a>
+          <a href="/therapist" style={{ textDecoration: "underline", marginInline: 6 }}>Consultant</a>
+        </div>
         <IntroOverlay />
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />
-        <WhatsAppButton />
       </body>
     </html>
   );

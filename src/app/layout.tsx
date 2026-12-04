@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import IntroOverlay from "../components/IntroOverlay";
 import { SITE_URL } from "@/lib/site";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+const cormorant = localFont({
+  src: [
+    { path: "./fonts/CormorantGaramond.woff2", weight: "400 700", style: "normal" },
+    { path: "./fonts/CormorantGaramond-Italic.woff2", weight: "400 700", style: "italic" },
+  ],
   variable: "--font-cormorant",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  display: "swap",
 });
 
-const dmsans = DM_Sans({
-  subsets: ["latin"],
+const dmsans = localFont({
+  src: "./fonts/DMSans.woff2",
   variable: "--font-dm-sans",
-  weight: ["400", "500", "700"],
+  weight: "400 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
